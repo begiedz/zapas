@@ -1,29 +1,30 @@
 # Dependencies
 node_modules/
 
-# Build outputs
+# Next.js
 .next/
-dist/
-build/
 out/
-.turbo/
+next-env.d.ts
+
+# NestJS
+dist/
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing
+coverage/
 
 # Environment variables
 .env
 .env.*
 !.env.example
 
-# Tests
-coverage/
-playwright-report/
-test-results/
-
-# TypeScript
-*.tsbuildinfo
+# Certificates
+*.pem
 
 # Logs
 *.log
 
-# OS
+# macOS
 .DS_Store
-Thumbs.db
