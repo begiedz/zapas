@@ -11,6 +11,7 @@
     "dev:web": "pnpm --filter web run dev",
     "dev:api": "pnpm --filter api run dev",
     "build": "pnpm -r run build",
+    "test": "pnpm -r --if-present run test",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check ."
