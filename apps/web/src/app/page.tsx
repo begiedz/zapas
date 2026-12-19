@@ -1,13 +1,13 @@
-import Image from 'next/image';
+'use cache';
 
 export default async function Home() {
-  'use cache';
-  const res = await fetch('http://localhost:3001/api');
-  const data = await res.text();
+  const apiUrl = process.env.API_URL ?? 'http://localhost:3001';
+  const res = await fetch(`${apiUrl}/api/health`);
+  const data = await res.json();
 
   return (
-    <main className="flex flex-col flex-1 justify-between items-center sm:items-start bg-white dark:bg-black px-16 py-32 w-full max-w-3xl">
-      <p>{data}</p>
+    <main>
+      <p>{data.status}</p>
     </main>
   );
 }
