@@ -5,6 +5,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.setGlobalPrefix('api');
+  app.enableCors({
+    origin: process.env.APP_ORIGIN ?? 'http://localhost:3000',
+  });
   // when container is shutdown process gets system signal - SIGTERM. it uses graceful shutdown
   app.enableShutdownHooks();
 

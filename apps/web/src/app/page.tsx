@@ -1,13 +1,21 @@
-'use cache';
+'use client';
 
-export default async function Home() {
-  const apiUrl = process.env.API_URL ?? 'http://localhost:3001';
-  const res = await fetch(`${apiUrl}/api/health`);
-  const data = await res.json();
+import { useQuery } from '@tanstack/react-query';
+import { getHealth } from '@/api/health';
+
+export default function Home() {
+  const { data, isPending, isError, error } = useQuery({
+    queryKey: ['health'],
+    queryFn: getHealth,
+  });
 
   return (
     <main>
-      <p>{data.status}</p>
+      <h1>zapas</h1>
+
+      {isPending && <p>Checking API status...</p>}
+      {isError && <p>API error: {error.message}</p>}
+      {data && <p>API status: {data.status}</p>}
     </main>
   );
 }
