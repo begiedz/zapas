@@ -1,0 +1,10 @@
+{
+  "Metadata": {
+    "description": "Food inventory management application designed to reduce food waste."
+  },
+  "Home": {
+    "status": "Status: {status}",
+    "checking": "Checking API status...",
+    "error": "API error: {message}"
+  }
+}

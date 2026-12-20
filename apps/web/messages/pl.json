@@ -1,0 +1,10 @@
+{
+  "Metadata": {
+    "description": "Aplikacja do zarządzania zapasami żywności, która pomaga ograniczyć marnowanie jedzenia."
+  },
+  "Home": {
+    "status": "Status: {status}",
+    "checking": "Sprawdzanie statusu API...",
+    "error": "Błąd API: {message}"
+  }
+}

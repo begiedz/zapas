@@ -1,10 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 import { getHealth } from '@/api/health';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 
 export default function Home() {
+  const t = useTranslations('Home');
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['health'],
     queryFn: getHealth,
@@ -18,9 +20,9 @@ export default function Home() {
           <h2 className="font-bold text-1xl lg:text-2xl">API</h2>
         </CardHeader>
         <CardContent>
-          {data && <p>Status: {data.status}</p>}
-          {isPending && <p>Checking API status...</p>}
-          {isError && <p>API error: {error.message}</p>}
+          {data && <p>{t('status', { status: data.status })}</p>}
+          {isPending && <p>{t('checking')}</p>}
+          {isError && <p>{t('error', { message: error.message })}</p>}
         </CardContent>
       </Card>
     </main>
