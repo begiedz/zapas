@@ -47,7 +47,7 @@
       }
     },
     {
-      "includes": ["apps/web/public/**/*.svg"],
+      "includes": ["apps/web/public/**/*.svg", "apps/web/app/icon.svg"],
       "linter": {
         "rules": {
           "a11y": {
