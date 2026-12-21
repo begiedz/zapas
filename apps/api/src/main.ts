@@ -6,7 +6,10 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api');
   app.enableCors({
-    origin: process.env.APP_ORIGIN ?? 'http://localhost:3000',
+    origin: [
+      'http://localhost:3000',
+      ...(process.env.APP_ORIGIN ? [process.env.APP_ORIGIN] : []),
+    ],
   });
   // when container is shutdown process gets system signal - SIGTERM. it uses graceful shutdown
   app.enableShutdownHooks();
