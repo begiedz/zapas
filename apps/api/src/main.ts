@@ -1,18 +1,40 @@
+import { createRequire } from 'node:module';
 import { NestFactory } from '@nestjs/core';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.setGlobalPrefix('api');
+
   app.enableCors({
     origin: [
       'http://localhost:3000',
       ...(process.env.APP_ORIGIN ? [process.env.APP_ORIGIN] : []),
     ],
   });
+
   // when container is shutdown process gets system signal - SIGTERM. it uses graceful shutdown
   app.enableShutdownHooks();
+
+  // avoid a direct JSON import because package.json is outside the configured TypeScript rootDir, which can cause a compilation error
+  const requireJson = createRequire(__filename);
+  const { version } = requireJson('../package.json');
+
+  // swagger always available: for development and production
+  const config = new DocumentBuilder()
+    .setTitle('Zapas API')
+    .setDescription('REST API for the Zapas application')
+    .setVersion(version)
+    .build();
+
+  const documentFactory = () => SwaggerModule.createDocument(app, config);
+
+  SwaggerModule.setup('docs', app, documentFactory, {
+    jsonDocumentUrl: 'docs/openapi.json',
+    yamlDocumentUrl: 'docs/openapi.yaml',
+  });
 
   const port = Number(process.env.PORT ?? 3001);
 
