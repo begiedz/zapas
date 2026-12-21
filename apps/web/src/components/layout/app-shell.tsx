@@ -14,7 +14,7 @@ export function AppShell({ children }: PropsWithChildren) {
       <SidebarProvider>
         <AppSidebar variant="inset" />
 
-        <SidebarInset>
+        <SidebarInset className="ios-pwa-guard">
           <div className="hidden md:flex p-2">
             <SidebarTrigger />
           </div>

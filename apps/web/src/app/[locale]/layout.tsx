@@ -9,8 +9,18 @@ import { Providers } from '../providers';
 
 import '../globals.css';
 
+/**
+ * enables edge-to-edge rendering on supported devices
+ * safe-area insets are handled by CSS
+ *
+ * @see https://nextjs.org/docs/app/api-reference/functions/generate-viewport#viewportfit
+ */
 export const viewport: Viewport = {
   viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
 };
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });

@@ -24,11 +24,13 @@ export function AppBottomNavigation({ children }: PropsWithChildren) {
   const pathname = usePathname();
 
   return (
+    /**
+     * Uses manual activation to prevent route changes when navigating with arrow keys.
+     *
+     * @see https://ui-sdk.dev/docs/react/components/tabs#manual-activation
+     */
     <BottomNavigation value={pathname} activation="manual">
-      <BottomNavigationContent
-        value={pathname}
-        className="pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0"
-      >
+      <BottomNavigationContent value={pathname}>
         {children}
       </BottomNavigationContent>
 
