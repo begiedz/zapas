@@ -2,7 +2,14 @@
   "Metadata": {
     "description": "Aplikacja do zarządzania zapasami żywności, która pomaga ograniczyć marnowanie jedzenia."
   },
-  "Home": {
+  "Navigation": {
+    "label": "Nawigacja",
+    "inventory": "Zapasy",
+    "add": "Dodaj",
+    "settings": "Ustawienia",
+    "account": "Moje konto"
+  },
+  "Api": {
     "status": "Status: {status}",
     "checking": "Sprawdzanie statusu API...",
     "error": "Błąd API: {message}"

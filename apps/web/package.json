@@ -11,6 +11,8 @@
     "@base-ui/react": "^1.10.0",
     "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-query-devtools": "^5.108.9",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/react": "0.1.0-beta.26",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

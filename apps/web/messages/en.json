@@ -2,7 +2,14 @@
   "Metadata": {
     "description": "Food inventory management application designed to reduce food waste."
   },
-  "Home": {
+  "Navigation": {
+    "label": "Navigation",
+    "inventory": "Inventory",
+    "add": "Add",
+    "settings": "Settings",
+    "account": "My account"
+  },
+  "Api": {
     "status": "Status: {status}",
     "checking": "Checking API status...",
     "error": "API error: {message}"
