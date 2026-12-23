@@ -1,3 +1,3 @@
-export default function Login() {
+export default function LoginScreen() {
   return <p>Login</p>;
 }

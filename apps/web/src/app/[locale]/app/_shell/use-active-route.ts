@@ -1,3 +1,5 @@
+'use client';
+
 import { useSelectedLayoutSegment } from 'next/navigation';
 import { appPrefix } from '@/config/routes';
 

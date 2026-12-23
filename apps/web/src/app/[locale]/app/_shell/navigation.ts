@@ -1,7 +1,6 @@
 import { type LucideIcon, Package, Plus, Settings } from 'lucide-react';
-import { useSelectedLayoutSegment } from 'next/navigation';
 
-import { type AppRoute, appPrefix, appRoutes } from './routes';
+import { type AppRoute, appRoutes } from '@/config/routes';
 
 type NavigationItem = {
   title: string;

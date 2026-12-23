@@ -11,9 +11,9 @@ import {
   BottomNavigationItemLabel,
   BottomNavigationList,
 } from '@/components/ui/bottom-navigation';
-import { appNavigation } from '@/config/navigation';
-import { useActiveRoute } from '@/hooks/use-active-route';
 import { Link } from '@/i18n/navigation';
+import { appNavigation } from './navigation';
+import { useActiveRoute } from './use-active-route';
 
 export function AppBottomNavigation({ children }: PropsWithChildren) {
   const t = useTranslations('Navigation');

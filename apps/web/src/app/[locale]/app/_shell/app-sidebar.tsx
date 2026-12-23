@@ -19,10 +19,10 @@ import {
   SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar';
-import { appNavigation } from '@/config/navigation';
 import { appRoutes } from '@/config/routes';
-import { useActiveRoute } from '@/hooks/use-active-route';
 import { Link, usePathname } from '@/i18n/navigation';
+import { appNavigation } from './navigation';
+import { useActiveRoute } from './use-active-route';
 
 export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
   const t = useTranslations('Navigation');

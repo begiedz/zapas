@@ -1,3 +1,3 @@
-export default function Register() {
+export default function RegisterScreen() {
   return <p>Register</p>;
 }

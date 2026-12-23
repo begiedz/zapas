@@ -1,28 +1,5 @@
-'use client';
+import { ApiStatus } from '@/components/api-status';
 
-import { useQuery } from '@tanstack/react-query';
-import { useTranslations } from 'next-intl';
-import { getHealth } from '@/api/health';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
-
-export default function App() {
-  const t = useTranslations('Api');
-  const { data, isPending, isError, error } = useQuery({
-    queryKey: ['health'],
-    queryFn: getHealth,
-  });
-
-  return (
-    <Card className="w-fit max-w-full">
-      <CardHeader className="@container-normal">
-        <h1 className="font-bold text-2xl lg:text-3xl">zapas</h1>
-        <h2 className="font-bold text-1xl lg:text-2xl">API</h2>
-      </CardHeader>
-      <CardContent>
-        {data && <p>{t('status', { status: data.status })}</p>}
-        {isPending && <p>{t('checking')}</p>}
-        {isError && <p>{t('error', { message: error.message })}</p>}
-      </CardContent>
-    </Card>
-  );
+export default function Inventory() {
+  return <ApiStatus />;
 }
