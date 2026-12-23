@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Josefin_Sans } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { AppShell } from '@/components/layout/app-shell';
 import { routing } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { Providers } from '../providers';
@@ -58,9 +57,7 @@ export default async function RootLayout({
     >
       <body className="min-h-full">
         <NextIntlClientProvider>
-          <Providers>
-            <AppShell>{children}</AppShell>
-          </Providers>
+          <Providers>{children}</Providers>
         </NextIntlClientProvider>
       </body>
     </html>

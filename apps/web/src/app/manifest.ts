@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'Zapas',
     description:
       'Food inventory management application designed to reduce food waste.',
-    start_url: '/',
+    start_url: '/app',
     scope: '/',
     display: 'standalone',
     background_color: '#ffffff',
