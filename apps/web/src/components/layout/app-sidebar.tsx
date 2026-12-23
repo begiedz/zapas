@@ -1,9 +1,10 @@
 'use client';
 
-import { Package, Plus, Settings, UserRound } from 'lucide-react';
+import { UserRound } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import type { ComponentProps } from 'react';
+
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   Sidebar,
@@ -18,17 +19,15 @@ import {
   SidebarRail,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { appNavigation } from '@/config/navigation';
+import { appRoutes } from '@/config/routes';
+import { useActiveRoute } from '@/hooks/use-active-route';
 import { Link, usePathname } from '@/i18n/navigation';
-
-const navigation = [
-  { title: 'inventory', href: '/', icon: Package },
-  { title: 'add', href: '/add', icon: Plus },
-  { title: 'settings', href: '/settings', icon: Settings },
-] as const;
 
 export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
   const t = useTranslations('Navigation');
   const pathname = usePathname();
+  const activeHref = useActiveRoute();
   const { isMobile } = useSidebar();
 
   if (isMobile) return null;
@@ -40,7 +39,7 @@ export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              render={<Link href="/" />}
+              render={<Link href={appRoutes.inventory} />}
               tooltip="Zapas"
               aria-label="Zapas"
             >
@@ -51,6 +50,7 @@ export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
                 height={32}
                 className="size-8 shrink-0"
               />
+
               <span className="font-brand font-bold text-2xl italic">
                 zapas
               </span>
@@ -65,12 +65,12 @@ export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
 
           <nav aria-label={t('label')}>
             <SidebarMenu>
-              {navigation.map(({ title, href, icon: Icon }) => (
+              {appNavigation.map(({ title, href, icon: Icon }) => (
                 <SidebarMenuItem key={href}>
                   <SidebarMenuButton
                     render={<Link href={href} />}
                     tooltip={t(title)}
-                    isActive={pathname === href}
+                    isActive={activeHref === href}
                     aria-current={pathname === href ? 'page' : undefined}
                   >
                     <Icon />

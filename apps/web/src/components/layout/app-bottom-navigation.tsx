@@ -1,8 +1,8 @@
 'use client';
 
-import { Package, Plus, Settings } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { PropsWithChildren } from 'react';
+
 import {
   BottomNavigation,
   BottomNavigationContent,
@@ -11,31 +11,24 @@ import {
   BottomNavigationItemLabel,
   BottomNavigationList,
 } from '@/components/ui/bottom-navigation';
-import { Link, usePathname } from '@/i18n/navigation';
-
-const navigation = [
-  { title: 'inventory', href: '/', icon: Package },
-  { title: 'add', href: '/add', icon: Plus },
-  { title: 'settings', href: '/settings', icon: Settings },
-] as const;
+import { appNavigation } from '@/config/navigation';
+import { useActiveRoute } from '@/hooks/use-active-route';
+import { Link } from '@/i18n/navigation';
 
 export function AppBottomNavigation({ children }: PropsWithChildren) {
   const t = useTranslations('Navigation');
-  const pathname = usePathname();
+  const activeHref = useActiveRoute();
 
   return (
-    /**
-     * Uses manual activation to prevent route changes when navigating with arrow keys.
-     *
-     * @see https://ui-sdk.dev/docs/react/components/tabs#manual-activation
-     */
-    <BottomNavigation value={pathname} activation="manual">
-      <BottomNavigationContent value={pathname}>
+    // uses manual activation to prevent route changes when navigating with arrow keys
+    // https://ui-sdk.dev/docs/react/components/tabs#manual-activation
+    <BottomNavigation value={activeHref} activation="manual">
+      <BottomNavigationContent value={activeHref}>
         {children}
       </BottomNavigationContent>
 
       <BottomNavigationList className="md:hidden">
-        {navigation.map(({ title, href, icon: Icon }) => (
+        {appNavigation.map(({ title, href, icon: Icon }) => (
           <BottomNavigationItem
             key={href}
             value={href}

@@ -156,11 +156,10 @@
   --warning-foreground: var(--color-amber-400);
 }
 
-/**
- * Prevents content from overlapping the native iOS status bar blur
- *
- * @see https://bugs.webkit.org/show_bug.cgi?id=301994
- */
+/*
+  prevents content from overlapping the native iOS status bar blur
+  https://bugs.webkit.org/show_bug.cgi?id=301994
+*/
 @utility ios-pwa-guard {
   /* apply only when the app runs in standalone mode */
   @media (display-mode: standalone) {
