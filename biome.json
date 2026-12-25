@@ -47,7 +47,7 @@
       }
     },
     {
-      "includes": ["apps/web/public/**/*.svg", "apps/web/app/icon.svg"],
+      "includes": ["apps/web/public/**/*.svg", "apps/web/src/app/icon.svg"],
       "linter": {
         "rules": {
           "a11y": {
@@ -69,6 +69,12 @@
             "useImportType": "off"
           }
         }
+      }
+    },
+    {
+      "includes": ["apps/api/drizzle/**/snapshot.json"],
+      "formatter": {
+        "enabled": false
       }
     }
   ]

@@ -1,3 +1,4 @@
+import path from 'node:path';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
@@ -16,15 +17,28 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
 
+  // https://nextjs.org/docs/app/api-reference/config/next-config-js/output
+  ...(process.env.DOCKER_BUILD === 'true' && {
+    output: 'standalone',
+    outputFileTracingRoot: path.join(__dirname, '../..'),
+  }),
+
+  // https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
   async rewrites() {
-    if (process.env.NODE_ENV !== 'development') {
+    const apiUrl =
+      process.env.API_URL ??
+      (process.env.NODE_ENV === 'development'
+        ? 'http://localhost:3001'
+        : undefined);
+
+    if (!apiUrl) {
       return [];
     }
 
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:3001/api/:path*',
+        destination: `${apiUrl}/api/:path*`,
       },
     ];
   },

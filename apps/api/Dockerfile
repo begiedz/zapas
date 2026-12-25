@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine AS build
+FROM node:24-alpine AS migration
 
 WORKDIR /workspace
 
@@ -9,6 +9,13 @@ RUN npm install -g pnpm@12.29.0
 COPY . .
 
 RUN pnpm install --frozen-lockfile
+
+CMD ["pnpm", "--filter", "api", "db:migrate"]
+
+
+FROM migration AS build
+
+RUN pnpm --filter api test:all
 
 RUN pnpm --filter api... run build
 

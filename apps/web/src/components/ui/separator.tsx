@@ -1,6 +1,6 @@
-import { Separator as SeparatorPrimitive } from "@ui-sdk/react/separator";
-import type React from "react";
-import { cn } from "@/lib/utils";
+import { Separator as SeparatorPrimitive } from '@ui-sdk/react/separator';
+import type React from 'react';
+import { cn } from '@/lib/utils';
 
 /*
  * UI SDK's separator: `role="separator"` with its `aria-orientation`, or
@@ -13,22 +13,20 @@ import { cn } from "@/lib/utils";
 
 export type SeparatorProps = Omit<
   React.ComponentProps<typeof SeparatorPrimitive>,
-  "className"
+  'className'
 > & {
   className?: string;
 };
 
 export const Separator = (props: SeparatorProps) => {
-  const { className, orientation = "horizontal", ...rest } = props;
+  const { className, orientation = 'horizontal', ...rest } = props;
 
   return (
     <SeparatorPrimitive
       className={cn(
-        "bg-border shrink-0 data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch forced-colors:bg-[CanvasText]! forced-colors:forced-color-adjust-none",
-        orientation === "vertical"
-          ? "h-full w-px"
-          : "h-px w-full",
-        className
+        'bg-border shrink-0 data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch forced-colors:bg-[CanvasText]! forced-colors:forced-color-adjust-none',
+        orientation === 'vertical' ? 'h-full w-px' : 'h-px w-full',
+        className,
       )}
       orientation={orientation}
       {...rest}

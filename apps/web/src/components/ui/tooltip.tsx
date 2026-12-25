@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import { renderElement } from "@ui-sdk/react/primitive";
+import { renderElement } from '@ui-sdk/react/primitive';
 import {
   TooltipArrow as TooltipArrowPrimitive,
   TooltipContent as TooltipContentPrimitive,
   Tooltip as TooltipPrimitive,
   TooltipTrigger as TooltipTriggerPrimitive,
   type TooltipTriggerState,
-} from "@ui-sdk/react/tooltip";
-import React from "react";
-import { cn } from "@/lib/utils";
+} from '@ui-sdk/react/tooltip';
+import React from 'react';
+import { cn } from '@/lib/utils';
 
 /** shadcn/ui's shape: a class string and plain children, around UI SDK's part props. */
-type WithClassName<T> = Omit<T, "className" | "children"> & {
+type WithClassName<T> = Omit<T, 'className' | 'children'> & {
   className?: string;
   children?: React.ReactNode;
 };
@@ -47,7 +47,7 @@ export const TooltipProvider = (props: TooltipProviderProps) => {
   const { delay = 0, closeDelay, children } = props;
   const timing = React.useMemo(
     () => ({ closeDelay, delay }),
-    [closeDelay, delay]
+    [closeDelay, delay],
   );
 
   return (
@@ -70,7 +70,7 @@ const HiddenContext = React.createContext<{
  * written, so it keeps that place's direction, theme and style.
  */
 export const Tooltip = (
-  props: React.ComponentProps<typeof TooltipPrimitive>
+  props: React.ComponentProps<typeof TooltipPrimitive>,
 ) => {
   const { delay, closeDelay, disabled, ...rest } = props;
   const provider = React.useContext(ProviderContext);
@@ -94,35 +94,35 @@ export const Tooltip = (
  * another element passed to `render` keeps its own role.
  */
 export const TooltipTrigger = (
-  props: React.ComponentProps<typeof TooltipTriggerPrimitive>
+  props: React.ComponentProps<typeof TooltipTriggerPrimitive>,
 ) => {
-  const { render, "aria-describedby": describedBy, ...rest } = props;
+  const { render, 'aria-describedby': describedBy, ...rest } = props;
   const hidden = React.useContext(HiddenContext)?.hidden ?? false;
 
   // UI SDK's `aria-describedby` replaces the trigger's own: the two are
   // joined here, and while the content is hidden, nothing points at it.
   const rendered = (
     own: Record<string, unknown>,
-    state: TooltipTriggerState
+    state: TooltipTriggerState,
   ) => {
     const {
-      "aria-describedby": tip,
-      "aria-labelledby": labelledBy,
+      'aria-describedby': tip,
+      'aria-labelledby': labelledBy,
       ...kept
     } = own;
     const describedByAll = [describedBy, hidden ? undefined : tip]
       .filter(Boolean)
-      .join(" ");
+      .join(' ');
 
     return renderElement(
-      "button",
+      'button',
       {
         ...kept,
-        "aria-describedby": describedByAll || undefined,
-        "aria-labelledby": hidden ? rest["aria-labelledby"] : labelledBy,
+        'aria-describedby': describedByAll || undefined,
+        'aria-labelledby': hidden ? rest['aria-labelledby'] : labelledBy,
       },
       render,
-      state
+      state,
     );
   };
 
@@ -140,9 +140,9 @@ type TooltipContentProps = WithClassName<
 export const TooltipContent = (props: TooltipContentProps) => {
   const {
     className,
-    side = "top",
+    side = 'top',
     sideOffset = 4,
-    align = "center",
+    align = 'center',
     alignOffset = 0,
     collisionPadding = 8,
     hidden = false,
@@ -165,8 +165,8 @@ export const TooltipContent = (props: TooltipContentProps) => {
       align={align}
       alignOffset={alignOffset}
       className={cn(
-        "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pe-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2 z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background transition-[opacity,scale]",
-        className
+        'data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pe-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[side=inline-start]:slide-in-from-end-2 data-[side=inline-end]:slide-in-from-start-2 z-50 w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background transition-[opacity,scale]',
+        className,
       )}
       collisionPadding={collisionPadding}
       side={side}
@@ -180,15 +180,15 @@ export const TooltipContent = (props: TooltipContentProps) => {
 };
 
 export const TooltipArrow = (
-  props: WithClassName<React.ComponentProps<typeof TooltipArrowPrimitive>>
+  props: WithClassName<React.ComponentProps<typeof TooltipArrowPrimitive>>,
 ) => {
   const { className, ...rest } = props;
 
   return (
     <TooltipArrowPrimitive
       className={cn(
-        "size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] data-[side=inline-end]:top-1/2! data-[side=inline-end]:-start-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-end-1 data-[side=inline-start]:-translate-y-1/2 z-50 bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:top-1/2! data-[side=right]:top-1/2! data-[side=left]:-right-1 data-[side=top]:-bottom-2.5 data-[side=right]:-left-1 data-[side=left]:-translate-y-1/2 data-[side=right]:-translate-y-1/2",
-        className
+        'size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] data-[side=inline-end]:top-1/2! data-[side=inline-end]:-start-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-end-1 data-[side=inline-start]:-translate-y-1/2 z-50 bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:top-1/2! data-[side=right]:top-1/2! data-[side=left]:-right-1 data-[side=top]:-bottom-2.5 data-[side=right]:-left-1 data-[side=left]:-translate-y-1/2 data-[side=right]:-translate-y-1/2',
+        className,
       )}
       {...rest}
     />

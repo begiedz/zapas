@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
 import {
   CollapsiblePanel,
   Collapsible as CollapsiblePrimitive,
   CollapsibleTrigger as CollapsibleTriggerPrimitive,
-} from "@ui-sdk/react/collapsible";
-import { ChevronDownIcon } from "lucide-react";
-import type React from "react";
-import { cn } from "@/lib/utils";
+} from '@ui-sdk/react/collapsible';
+import { ChevronDownIcon } from 'lucide-react';
+import type React from 'react';
+import { cn } from '@/lib/utils';
 
 /*
  * UI SDK's collapsible in shadcn's names: `CollapsibleContent` is its
@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  */
 
 /** shadcn/ui's shape: a class string and plain children, around UI SDK's part props. */
-type WithClassName<T> = Omit<T, "className" | "children"> & {
+type WithClassName<T> = Omit<T, 'className' | 'children'> & {
   className?: string;
   children?: React.ReactNode;
 };
@@ -32,7 +32,7 @@ export const Collapsible = (props: CollapsibleProps) => {
 
   return (
     <CollapsiblePrimitive
-      className={cn("group/collapsible", className)}
+      className={cn('group/collapsible', className)}
       {...rest}
     />
   );
@@ -65,11 +65,11 @@ export const CollapsibleContent = (props: CollapsibleContentProps) => {
   return (
     <CollapsiblePanel
       className={cn(
-        "overflow-hidden",
+        'overflow-hidden',
         disableAnimation
-          ? "transition-none"
-          : "h-(--collapsible-panel-height) transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
-        className
+          ? 'transition-none'
+          : 'h-(--collapsible-panel-height) transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none',
+        className,
       )}
       keepMounted
       {...rest}
@@ -77,14 +77,14 @@ export const CollapsibleContent = (props: CollapsibleContentProps) => {
   );
 };
 
-export const CollapsibleIndicator = (props: React.ComponentProps<"span">) => {
+export const CollapsibleIndicator = (props: React.ComponentProps<'span'>) => {
   const { className, children, ...rest } = props;
 
   return (
     <span
       className={cn(
-        "group-data-open/collapsible:[&_svg]:rotate-180",
-        className
+        'group-data-open/collapsible:[&_svg]:rotate-180',
+        className,
       )}
       data-slot="collapsible-indicator"
       {...rest}
