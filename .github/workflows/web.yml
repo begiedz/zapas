@@ -3,8 +3,6 @@ name: Web CI
 on:
   push:
     branches: ["**"]
-  pull_request:
-    branches: [development, master]
 
 permissions:
   contents: read
