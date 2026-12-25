@@ -20,32 +20,20 @@ services:
       timeout: 5s
       retries: 10
 
-  migration:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-      target: migration
-
-    environment: &db-env
-      DATABASE_URL: postgresql://zapas:zapas_dev@db:5432/zapas
-
-    depends_on:
-      db:
-        condition: service_healthy
-
   api:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
 
-    environment: *db-env
+    environment:
+      DATABASE_URL: postgresql://zapas:zapas_dev@db:5432/zapas
 
     ports:
       - "127.0.0.1:3001:3001"
 
     depends_on:
-      migration:
-        condition: service_completed_successfully
+      db:
+        condition: service_healthy
 
     healthcheck:
       test:
