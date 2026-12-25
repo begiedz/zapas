@@ -2,11 +2,11 @@ import {
   type ButtonActionDetails,
   Button as ButtonPrimitive,
   type ButtonState,
-} from "@ui-sdk/react/button";
-import { cva, type VariantProps } from "class-variance-authority";
-import { Loader2Icon } from "lucide-react";
-import type React from "react";
-import { cn } from "@/lib/utils";
+} from '@ui-sdk/react/button';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { Loader2Icon } from 'lucide-react';
+import type React from 'react';
+import { cn } from '@/lib/utils';
 
 /*
  * A style draws the button through its hooks: the shape, the type, the
@@ -22,47 +22,53 @@ export const buttonVariants = cva(
     defaultVariants: {
       clickEffect: true,
       pill: false,
-      size: "default",
-      variant: "default",
+      size: 'default',
+      variant: 'default',
     },
     variants: {
       /** Off, a press doesn't move the button, whatever the style's press. */
       clickEffect: {
-        false: "active:translate-none!",
-        true: "",
+        false: 'active:translate-none!',
+        true: '',
       },
       pill: {
-        false: "",
-        true: "rounded-full",
+        false: '',
+        true: 'rounded-full',
       },
       size: {
-        default: "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
-        icon: "size-8",
-        "icon-lg": "size-9",
+        default:
+          'h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2',
+        icon: 'size-8',
+        'icon-lg': 'size-9',
         /** shadcn.io's name for `icon`. */
-        "icon-md": "size-8",
-        "icon-sm": "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-xl":
-          "size-10 [&_svg:not([class*='size-'])]:size-5",
-        "icon-xs": "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
+        'icon-md': 'size-8',
+        'icon-sm':
+          'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
+        'icon-xl': "size-10 [&_svg:not([class*='size-'])]:size-5",
+        'icon-xs':
+          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+        lg: 'h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2',
         /** shadcn.io's name for `default`. */
-        md: "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
+        md: 'h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2',
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        xl: "gap-1.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 h-10 px-4 text-base",
+        xl: 'gap-1.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 h-10 px-4 text-base',
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3",
       },
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
-        destructive: "bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30",
-        ghost: "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        outline: "border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+        default: 'bg-primary text-primary-foreground hover:bg-primary/80',
+        destructive:
+          'bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30',
+        ghost:
+          'hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground',
+        link: 'text-primary underline-offset-4 hover:underline',
+        outline:
+          'border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground',
+        secondary:
+          'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
       },
     },
-    compoundVariants: [{ pill: true, class: "rounded-full" }],
-  }
+    compoundVariants: [{ pill: true, class: 'rounded-full' }],
+  },
 );
 
 type Variants = VariantProps<typeof buttonVariants>;
@@ -70,7 +76,7 @@ type Variants = VariantProps<typeof buttonVariants>;
 export interface ButtonProps
   extends Omit<
     React.ComponentProps<typeof ButtonPrimitive>,
-    "className" | "onClick"
+    'className' | 'onClick'
   > {
   /** A class string, or one from the button's state (`pending`, `disabled`). */
   className?: string | ((state: ButtonState) => string | undefined);
@@ -95,7 +101,7 @@ export interface ButtonProps
    */
   onClick?: (
     event: React.MouseEvent<HTMLButtonElement>,
-    details?: ButtonActionDetails
+    details?: ButtonActionDetails,
   ) => unknown;
   /**
    * Fully round ends, whatever the style's radius.
@@ -109,14 +115,14 @@ export interface ButtonProps
    *
    * @default "default"
    */
-  size?: Exclude<Variants["size"], null>;
+  size?: Exclude<Variants['size'], null>;
   /**
    * The look: `default` (filled), `secondary`, `outline`, `ghost`,
    * `destructive` or `link`.
    *
    * @default "default"
    */
-  variant?: Exclude<Variants["variant"], null>;
+  variant?: Exclude<Variants['variant'], null>;
 }
 
 /** The label, hidden but measured and named, under a spinner. */
@@ -140,8 +146,8 @@ const loading = (label: React.ReactNode) => (
 export const Button = (props: ButtonProps) => {
   const {
     className,
-    variant = "default",
-    size = "default",
+    variant = 'default',
+    size = 'default',
     clickEffect = true,
     pill = false,
     isLoading = false,
@@ -155,7 +161,7 @@ export const Button = (props: ButtonProps) => {
   let content = children;
   if (isLoading) {
     content =
-      typeof children === "function"
+      typeof children === 'function'
         ? (state: ButtonState) => loading(children(state))
         : loading(children);
   }
@@ -166,13 +172,13 @@ export const Button = (props: ButtonProps) => {
     <ButtonPrimitive
       aria-busy={isLoading || undefined}
       className={
-        typeof className === "function"
+        typeof className === 'function'
           ? (state) => cn(variants, className(state))
           : cn(variants, className)
       }
       data-pill={pill || undefined}
       data-size={size}
-      data-state={isLoading ? "loading" : "idle"}
+      data-state={isLoading ? 'loading' : 'idle'}
       data-variant={variant}
       disabled={disabled || isLoading}
       // Loading, it stays in the tab order (`aria-disabled`), so focus
