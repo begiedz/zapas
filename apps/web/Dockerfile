@@ -11,12 +11,12 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 
 ARG API_URL=http://api:3001
-ARG NEXT_PUBLIC_VAPID_PUBLIC_KEY
 
 ENV API_URL=${API_URL}
 ENV DOCKER_BUILD=true
 ENV NEXT_TELEMETRY_DISABLED=1
 
+RUN pnpm --filter web typecheck
 RUN pnpm --filter web... run build
 
 

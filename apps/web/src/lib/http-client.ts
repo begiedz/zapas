@@ -2,7 +2,7 @@ import axios from 'axios';
 import { logger } from '@/lib/logger';
 
 export const httpClient = axios.create({
-  baseURL: `${process.env.NEXT_PUBLIC_API_URL ?? ''}/api`,
+  baseURL: `/api`,
   timeout: 10_000,
 });
 
