@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { apiReference } from '@scalar/nestjs-api-reference';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -34,26 +35,32 @@ async function bootstrap() {
 
   const documentFactory = () => SwaggerModule.createDocument(app, config);
 
+  // Expose OpenAPI specifications without Swagger UI
+  // https://docs.nestjs.com/openapi/introduction#setup-options
   SwaggerModule.setup('docs', app, documentFactory, {
+    ui: false,
     jsonDocumentUrl: 'docs/openapi.json',
     yamlDocumentUrl: 'docs/openapi.yaml',
+  });
 
-    // Display Nest and Better Auth specifications in Swagger UI
-    // https://docs.nestjs.com/openapi/other-features#dropdown-in-the-explorer-bar
-    explorer: true,
-    swaggerOptions: {
-      urls: [
+  // Display Nest and Better Auth specifications using Scalar
+  // https://scalar.com/products/api-references/integrations/nestjs
+  // https://better-auth.com/docs/plugins/open-api#using-scalar-with-multiple-sources
+  app.use(
+    '/docs',
+    apiReference({
+      sources: [
         {
-          name: 'Zapas API',
+          title: 'Zapas API',
           url: '/docs/openapi.json',
         },
         {
-          name: 'Better Auth',
+          title: 'Better Auth',
           url: '/api/auth/open-api/generate-schema',
         },
       ],
-    },
-  });
+    }),
+  );
 
   const port = Number(process.env.PORT ?? 3001);
 
