@@ -27,4 +27,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm exec biome check apps/api
+      - run: docker compose -f compose.test.yaml up --wait
       - run: pnpm --filter api test:all
+      # Clean up the test environment even if tests fail
+      - if: always()
+        run: docker compose -f compose.test.yaml down -v

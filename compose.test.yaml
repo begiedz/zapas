@@ -1,0 +1,21 @@
+# Isolated PostgreSQL instance for local and CI E2E tests
+# https://docs.docker.com/compose/how-tos/project-name/
+name: zapas-test
+
+services:
+  db:
+    image: postgres:17-alpine
+
+    environment:
+      POSTGRES_DB: zapas_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+
+    ports:
+      - "127.0.0.1:55432:5432"
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d zapas_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

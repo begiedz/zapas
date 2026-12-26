@@ -9,11 +9,7 @@ RUN npm install -g pnpm@12.29.0
 COPY . .
 
 RUN pnpm install --frozen-lockfile
-
-RUN pnpm --filter api test:all
-
 RUN pnpm --filter api... run build
-
 RUN pnpm --filter api --prod deploy --legacy /out
 
 
