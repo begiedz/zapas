@@ -1,13 +1,16 @@
 import { Module } from '@nestjs/common';
-import { DrizzleModule } from '@nestjs/drizzle';
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { DrizzleModule, getDrizzleToken } from '@nestjs/drizzle';
+import { AuthModule } from '@thallesp/nestjs-better-auth';
+import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
+import { createAuth } from './auth/auth';
 import { HealthController } from './health/health.controller';
 import { getEnv } from './lib/env';
 
 // https://docs.nestjs.com/data/drizzle#registering-the-database
 @Module({
   imports: [
+    // Database initialization requires awaiting migrations thats why forRootAsync()
     // https://docs.nestjs.com/data/drizzle#async-configuration
     DrizzleModule.forRootAsync({
       useFactory: async () => {
@@ -22,6 +25,17 @@ import { getEnv } from './lib/env';
 
         return { db };
       },
+    }),
+    // https://docs.nestjs.com/fundamentals/dynamic-modules
+    // Use async configuration to reuse the Drizzle instance managed by Nest
+    // Ensures that database migrations are completed before Better Auth is initialized
+    AuthModule.forRootAsync({
+      inject: [getDrizzleToken()],
+      useFactory: (db: NodePgDatabase) => ({
+        auth: createAuth(db),
+        // Manage CORS centrally in main.ts
+        disableTrustedOriginsCors: true,
+      }),
     }),
   ],
   controllers: [HealthController],

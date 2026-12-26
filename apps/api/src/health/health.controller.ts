@@ -1,24 +1,15 @@
 import { Controller, Get } from '@nestjs/common';
-import { ApiOkResponse, ApiOperation } from '@nestjs/swagger';
+import { ApiOkResponse } from '@nestjs/swagger';
+import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
+
+const healthResponse = { status: 'ok' } as const;
 
 @Controller()
 export class HealthController {
-  @ApiOperation({
-    summary: 'Check API health',
-    description: 'Checks whether the API is running.',
-  })
-  @ApiOkResponse({
-    description: 'API is operational.',
-    schema: {
-      type: 'object',
-      properties: {
-        status: { type: 'string', example: 'ok' },
-      },
-      required: ['status'],
-    },
-  })
+  @AllowAnonymous()
   @Get('health')
+  @ApiOkResponse({ example: healthResponse })
   getHealth() {
-    return { status: 'ok' };
+    return healthResponse;
   }
 }

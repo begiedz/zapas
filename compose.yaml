@@ -1,3 +1,5 @@
+# Local self-contained environment for development, testing and demonstration
+
 services:
   db:
     image: postgres:17-alpine
@@ -20,32 +22,22 @@ services:
       timeout: 5s
       retries: 10
 
-  migration:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-      target: migration
-
-    environment: &db-env
-      DATABASE_URL: postgresql://zapas:zapas_dev@db:5432/zapas
-
-    depends_on:
-      db:
-        condition: service_healthy
-
   api:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
 
-    environment: *db-env
+    environment:
+      DATABASE_URL: postgresql://zapas:zapas_dev@db:5432/zapas
+      APP_ORIGIN: http://localhost:3000
+      BETTER_AUTH_SECRET: KuPo42lfY/u6g50xh5DUWlCHMn/NMIoqFUPM/0A1n6I=
 
     ports:
       - "127.0.0.1:3001:3001"
 
     depends_on:
-      migration:
-        condition: service_completed_successfully
+      db:
+        condition: service_healthy
 
     healthcheck:
       test:
