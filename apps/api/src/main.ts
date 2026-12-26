@@ -37,6 +37,22 @@ async function bootstrap() {
   SwaggerModule.setup('docs', app, documentFactory, {
     jsonDocumentUrl: 'docs/openapi.json',
     yamlDocumentUrl: 'docs/openapi.yaml',
+
+    // Display Nest and Better Auth specifications in Swagger UI
+    // https://docs.nestjs.com/openapi/other-features#dropdown-in-the-explorer-bar
+    explorer: true,
+    swaggerOptions: {
+      urls: [
+        {
+          name: 'Zapas API',
+          url: '/docs/openapi.json',
+        },
+        {
+          name: 'Better Auth',
+          url: '/api/auth/open-api/generate-schema',
+        },
+      ],
+    },
   });
 
   const port = Number(process.env.PORT ?? 3001);

@@ -1,5 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema';
 import { getEnv } from '../lib/env';
@@ -21,5 +22,7 @@ export function createAuth(db: NodePgDatabase) {
     }),
     advanced: { database: { generateId: 'uuid' } },
     emailAndPassword: { enabled: true, minPasswordLength: 12 },
+    // https://better-auth.com/docs/plugins/open-api
+    plugins: [openAPI({ disableDefaultReference: true })],
   });
 }
