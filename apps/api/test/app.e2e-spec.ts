@@ -1,6 +1,6 @@
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { HealthController } from '../src/health/health.controller';
+import { HealthController } from '../src/health/health.controller.js';
 
 describe('HealthController (e2e)', () => {
   it('GET /api/health returns status ok', async () => {

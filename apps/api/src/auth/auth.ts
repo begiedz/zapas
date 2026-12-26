@@ -2,8 +2,8 @@ import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import * as schema from '../db/schema';
-import { getEnv } from '../lib/env';
+import * as schema from '../db/schema.js';
+import { getEnv } from '../lib/env.js';
 
 export function createAuth(db: NodePgDatabase) {
   const origin = getEnv('APP_ORIGIN');

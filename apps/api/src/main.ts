@@ -1,8 +1,8 @@
-import { createRequire } from 'node:module';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { apiReference } from '@scalar/nestjs-api-reference';
-import { AppModule } from './app.module';
+import packageJson from '../package.json' with { type: 'json' };
+import { AppModule } from './app.module.js';
 
 async function bootstrap() {
   // Disable Nest's default body parser to let Better Auth handle raw request bodies
@@ -22,15 +22,11 @@ async function bootstrap() {
   // When container is shutdown process gets system signal - SIGTERM. It uses graceful shutdown
   app.enableShutdownHooks();
 
-  // Avoid a direct JSON import because package.json is outside the configured TypeScript rootDir, which can cause a compilation error
-  const requireJson = createRequire(__filename);
-  const { version } = requireJson('../package.json');
-
   // Swagger always available: for development and production
   const config = new DocumentBuilder()
     .setTitle('Zapas API')
     .setDescription('REST API for the Zapas application')
-    .setVersion(version)
+    .setVersion(packageJson.version)
     .build();
 
   const documentFactory = () => SwaggerModule.createDocument(app, config);
@@ -66,4 +62,4 @@ async function bootstrap() {
 
   await app.listen(port, '0.0.0.0');
 }
-void bootstrap();
+await bootstrap();

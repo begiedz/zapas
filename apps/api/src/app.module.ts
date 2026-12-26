@@ -3,9 +3,9 @@ import { DrizzleModule, getDrizzleToken } from '@nestjs/drizzle';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
-import { createAuth } from './auth/auth';
-import { HealthController } from './health/health.controller';
-import { getEnv } from './lib/env';
+import { createAuth } from './auth/auth.js';
+import { HealthController } from './health/health.controller.js';
+import { getEnv } from './lib/env.js';
 
 // https://docs.nestjs.com/data/drizzle#registering-the-database
 @Module({

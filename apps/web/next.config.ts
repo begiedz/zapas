@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
   // https://nextjs.org/docs/app/api-reference/config/next-config-js/output
   ...(process.env.DOCKER_BUILD === 'true' && {
     output: 'standalone',
-    outputFileTracingRoot: path.join(__dirname, '../..'),
+    outputFileTracingRoot: path.join(import.meta.dirname, '../..'),
   }),
 
   // https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites

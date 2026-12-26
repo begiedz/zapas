@@ -1,8 +1,8 @@
 import { Controller, Get, type INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { getEnv } from '../src/lib/env';
-import { createUserFixture } from './fixtures/user.fixture';
-import { createTestApp } from './helpers/create-test-app';
+import { getEnv } from '../src/lib/env.js';
+import { createUserFixture } from './fixtures/user.fixture.js';
+import { createTestApp } from './helpers/create-test-app.js';
 
 // Provides protected endpoint without business controllers
 @Controller()
