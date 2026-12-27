@@ -16,5 +16,32 @@
   },
   "Errors": {
     "networkError": "Could not connect to the server."
+  },
+  "Auth": {
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password"
+    },
+    "validation": {
+      "nameRequired": "Enter your full name.",
+      "invalidEmail": "Enter a valid email address.",
+      "passwordMinLength": "Password must contain at least {min} characters.",
+      "passwordMismatch": "Passwords do not match."
+    },
+    "signUp": {
+      "title": "Create an account",
+      "description": "Enter your information to create an account.",
+      "passwordHint": "At least {min} characters.",
+      "hasAccount": "Already have an account?",
+      "error": "Could not create an account."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "description": "Enter your credentials.",
+      "noAccount": "Don't have an account?",
+      "error": "Could not sign in."
+    }
   }
 }

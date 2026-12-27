@@ -16,5 +16,32 @@
   },
   "Errors": {
     "networkError": "Nie udało się połączyć z serwerem."
+  },
+  "Auth": {
+    "fields": {
+      "name": "Imię i nazwisko",
+      "email": "E-mail",
+      "password": "Hasło",
+      "confirmPassword": "Powtórz hasło"
+    },
+    "validation": {
+      "nameRequired": "Podaj imię i nazwisko.",
+      "invalidEmail": "Podaj poprawny adres e-mail.",
+      "passwordMinLength": "Hasło musi zawierać minimum {min} znaków.",
+      "passwordMismatch": "Hasła nie są identyczne."
+    },
+    "signUp": {
+      "title": "Utwórz konto",
+      "description": "Wprowadź swoje dane, aby utworzyć konto.",
+      "passwordHint": "Minimum {min} znaków.",
+      "hasAccount": "Masz już konto?",
+      "error": "Nie udało się utworzyć konta."
+    },
+    "signIn": {
+      "title": "Zaloguj się",
+      "description": "Wprowadź dane logowania.",
+      "noAccount": "Nie masz konta?",
+      "error": "Nie udało się zalogować."
+    }
   }
 }
