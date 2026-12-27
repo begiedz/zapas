@@ -13,6 +13,7 @@ import {
   FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { Link } from '@/i18n/navigation';
 
 export default function SignupForm({
   ...props
@@ -62,11 +63,14 @@ export default function SignupForm({
             <FieldGroup>
               <Field>
                 <Button type="submit">Create Account</Button>
+                {/* TODO:
                 <Button variant="outline" type="button">
                   Sign up with Google
                 </Button>
+                */}
                 <FieldDescription className="px-6 text-center">
-                  Already have an account? <a href="#">Sign in</a>
+                  Already have an account?{' '}
+                  <Link href="/auth/sign-in">Sign in</Link>
                 </FieldDescription>
               </Field>
             </FieldGroup>

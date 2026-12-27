@@ -1,3 +1,3 @@
-export default function Add() {
+export default function AddPage() {
   return <p>Add</p>;
 }

@@ -2,10 +2,9 @@
 
 import { APP_NAME } from '@zapas/shared';
 import { UserRound } from 'lucide-react';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import type { ComponentProps } from 'react';
-
+import { Logo } from '@/components/logo';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   Sidebar,
@@ -44,17 +43,7 @@ export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
               tooltip={APP_NAME}
               aria-label={APP_NAME}
             >
-              <Image
-                src="/icon.svg"
-                alt={APP_NAME}
-                width={32}
-                height={32}
-                className="size-8 shrink-0"
-              />
-
-              <span className="font-brand font-bold text-2xl italic">
-                {APP_NAME.toLocaleLowerCase()}
-              </span>
+              <Logo />
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
