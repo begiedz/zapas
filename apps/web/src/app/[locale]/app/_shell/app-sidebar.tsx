@@ -1,5 +1,6 @@
 'use client';
 
+import { APP_NAME } from '@zapas/shared';
 import { UserRound } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -40,19 +41,19 @@ export function AppSidebar(props: ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton
               size="lg"
               render={<Link href={appRoutes.inventory} />}
-              tooltip="Zapas"
-              aria-label="Zapas"
+              tooltip={APP_NAME}
+              aria-label={APP_NAME}
             >
               <Image
                 src="/icon.svg"
-                alt="Zapas"
+                alt={APP_NAME}
                 width={32}
                 height={32}
                 className="size-8 shrink-0"
               />
 
               <span className="font-brand font-bold text-2xl italic">
-                zapas
+                {APP_NAME.toLocaleLowerCase()}
               </span>
             </SidebarMenuButton>
           </SidebarMenuItem>

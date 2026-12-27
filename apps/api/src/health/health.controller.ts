@@ -1,15 +1,16 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOkResponse } from '@nestjs/swagger';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
+import { HEALTH_PATH, type HealthResponse } from '@zapas/shared';
 
-const healthResponse = { status: 'ok' } as const;
+const healthResponse: HealthResponse = { status: 'ok' };
 
 @Controller()
 export class HealthController {
   @AllowAnonymous()
-  @Get('health')
+  @Get(HEALTH_PATH)
   @ApiOkResponse({ example: healthResponse })
-  getHealth() {
+  getHealth(): HealthResponse {
     return healthResponse;
   }
 }

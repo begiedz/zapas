@@ -1,12 +1,14 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { AxiosError, isAxiosError } from 'axios';
 import { useTranslations } from 'next-intl';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { getHealth } from '@/lib/api/health';
 
 export function ApiStatus() {
   const t = useTranslations('Api');
+  const errors = useTranslations('Errors');
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['health'],
     queryFn: getHealth,
@@ -21,7 +23,16 @@ export function ApiStatus() {
       <CardContent>
         {data && <p>{t('status', { status: data.status })}</p>}
         {isPending && <p>{t('checking')}</p>}
-        {isError && <p>{t('error', { message: error.message })}</p>}
+        {isError && (
+          <p>
+            {t('error', {
+              message:
+                isAxiosError(error) && error.code === AxiosError.ERR_NETWORK
+                  ? errors('networkError')
+                  : error.message,
+            })}
+          </p>
+        )}
       </CardContent>
     </Card>
   );

@@ -1,4 +1,5 @@
 import { Test } from '@nestjs/testing';
+import { API_PREFIX } from '@zapas/shared';
 import request from 'supertest';
 import { HealthController } from '../src/health/health.controller.js';
 
@@ -9,7 +10,7 @@ describe('HealthController (e2e)', () => {
     }).compile();
 
     const app = module.createNestApplication();
-    app.setGlobalPrefix('api');
+    app.setGlobalPrefix(API_PREFIX);
     await app.init();
 
     try {

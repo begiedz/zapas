@@ -1,10 +1,11 @@
+import { APP_NAME } from '@zapas/shared';
 import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Zapas',
-    short_name: 'Zapas',
+    name: APP_NAME,
+    short_name: APP_NAME,
     description:
       'Food inventory management application designed to reduce food waste.',
     start_url: '/app',

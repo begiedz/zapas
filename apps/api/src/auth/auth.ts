@@ -1,3 +1,4 @@
+import { APP_NAME, AUTH_BASE_PATH, MIN_PASSWORD_LENGTH } from '@zapas/shared';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { openAPI } from 'better-auth/plugins';
@@ -11,7 +12,8 @@ export function createAuth(db: NodePgDatabase) {
 
   // https://better-auth.com/docs/reference/options
   return betterAuth({
-    appName: 'Zapas',
+    appName: APP_NAME,
+    basePath: AUTH_BASE_PATH,
     baseURL: origin,
     secret: secret,
     trustedOrigins: [origin],
@@ -21,7 +23,7 @@ export function createAuth(db: NodePgDatabase) {
       usePlural: true,
     }),
     advanced: { database: { generateId: 'uuid' } },
-    emailAndPassword: { enabled: true, minPasswordLength: 12 },
+    emailAndPassword: { enabled: true, minPasswordLength: MIN_PASSWORD_LENGTH },
     // https://better-auth.com/docs/plugins/open-api
     plugins: [openAPI({ disableDefaultReference: true })],
   });

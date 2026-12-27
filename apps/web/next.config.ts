@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { API_PREFIX } from '@zapas/shared';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
@@ -35,10 +36,11 @@ const nextConfig: NextConfig = {
       return [];
     }
 
+    const source = `${API_PREFIX}/:path*`;
     return [
       {
-        source: '/api/:path*',
-        destination: `${apiUrl}/api/:path*`,
+        source,
+        destination: `${apiUrl}${source}`,
       },
     ];
   },

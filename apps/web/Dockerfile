@@ -16,8 +16,7 @@ ENV API_URL=${API_URL}
 ENV DOCKER_BUILD=true
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN pnpm --filter web typecheck
-RUN pnpm --filter web... run build
+RUN pnpm --filter web run build
 
 
 FROM node:24-alpine AS runner

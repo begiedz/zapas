@@ -1,8 +1,9 @@
+import { API_PREFIX } from '@zapas/shared';
 import axios from 'axios';
 import { logger } from '@/lib/logger';
 
 export const httpClient = axios.create({
-  baseURL: `/api`,
+  baseURL: API_PREFIX,
   timeout: 10_000,
 });
 

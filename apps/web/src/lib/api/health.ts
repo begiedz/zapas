@@ -1,10 +1,7 @@
+import { HEALTH_PATH, type HealthResponse } from '@zapas/shared';
 import { httpClient } from '@/lib/http-client';
 
-interface HealthResponse {
-  status: string;
-}
-
 export async function getHealth() {
-  const { data } = await httpClient.get<HealthResponse>('/health');
+  const { data } = await httpClient.get<HealthResponse>(HEALTH_PATH);
   return data;
 }

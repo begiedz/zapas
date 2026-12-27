@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { apiReference } from '@scalar/nestjs-api-reference';
+import { API_PREFIX, APP_NAME, AUTH_BASE_PATH } from '@zapas/shared';
 import packageJson from '../package.json' with { type: 'json' };
 import { AppModule } from './app.module.js';
 
@@ -10,7 +11,7 @@ async function bootstrap() {
   // https://better-auth.com/docs/integrations/nestjs#1-disable-body-parser
   const app = await NestFactory.create(AppModule, { bodyParser: false });
 
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix(API_PREFIX);
 
   app.enableCors({
     origin: [
@@ -22,10 +23,16 @@ async function bootstrap() {
   // When container is shutdown process gets system signal - SIGTERM. It uses graceful shutdown
   app.enableShutdownHooks();
 
+  const docsPath = '/docs';
+  const apiTitle = `${APP_NAME} API`;
+
+  const jsonDocumentUrl = `${docsPath}/openapi.json`;
+  const yamlDocumentUrl = `${docsPath}/openapi.yaml`;
+
   // Swagger always available: for development and production
   const config = new DocumentBuilder()
-    .setTitle('Zapas API')
-    .setDescription('REST API for the Zapas application')
+    .setTitle(apiTitle)
+    .setDescription(`REST API for the ${APP_NAME} application`)
     .setVersion(packageJson.version)
     .build();
 
@@ -33,26 +40,26 @@ async function bootstrap() {
 
   // Expose OpenAPI specifications without Swagger UI
   // https://docs.nestjs.com/openapi/introduction#setup-options
-  SwaggerModule.setup('docs', app, documentFactory, {
+  SwaggerModule.setup(docsPath, app, documentFactory, {
     ui: false,
-    jsonDocumentUrl: 'docs/openapi.json',
-    yamlDocumentUrl: 'docs/openapi.yaml',
+    jsonDocumentUrl,
+    yamlDocumentUrl,
   });
 
   // Display Nest and Better Auth specifications using Scalar
   // https://scalar.com/products/api-references/integrations/nestjs
   // https://better-auth.com/docs/plugins/open-api#using-scalar-with-multiple-sources
   app.use(
-    '/docs',
+    docsPath,
     apiReference({
       sources: [
         {
-          title: 'Zapas API',
-          url: '/docs/openapi.json',
+          title: apiTitle,
+          url: jsonDocumentUrl,
         },
         {
           title: 'Better Auth',
-          url: '/api/auth/open-api/generate-schema',
+          url: `${AUTH_BASE_PATH}/open-api/generate-schema`,
         },
       ],
     }),

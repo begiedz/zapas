@@ -1,5 +1,6 @@
 import type { Type } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { API_PREFIX } from '@zapas/shared';
 import { AppModule } from '../../src/app.module.js';
 
 /**
@@ -14,7 +15,7 @@ export async function createTestApp(controllers: Type[] = []) {
   }).compile();
 
   const app = module.createNestApplication({ bodyParser: false });
-  app.setGlobalPrefix('api');
+  app.setGlobalPrefix(API_PREFIX);
 
   await app.init();
 

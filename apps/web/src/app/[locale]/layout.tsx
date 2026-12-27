@@ -1,3 +1,4 @@
+import { APP_NAME } from '@zapas/shared';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Josefin_Sans } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
@@ -31,7 +32,7 @@ const josefin = Josefin_Sans({
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Metadata');
 
-  return { title: 'zapas', description: t('description') };
+  return { title: APP_NAME, description: t('description') };
 }
 
 export function generateStaticParams() {

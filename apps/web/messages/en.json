@@ -13,5 +13,8 @@
     "status": "Status: {status}",
     "checking": "Checking API status...",
     "error": "API error: {message}"
+  },
+  "Errors": {
+    "networkError": "Could not connect to the server."
   }
 }
