@@ -23,25 +23,25 @@ import { Input } from '@/components/ui/input';
 import { authClient } from '@/features/auth/api/auth-client';
 import { Link, useRouter } from '@/i18n/navigation';
 
+// Extend the shared registration schema with a form-only field
+// https://zod.dev/api#extend
+const signUpFormSchema = signUpSchema
+  .extend({
+    confirmPassword: signUpSchema.shape.password,
+  })
+  // Ensure both passwords match
+  // https://zod.dev/api#refine
+  .refine(({ password, confirmPassword }) => password === confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'passwordMismatch',
+  });
+
 export default function SignupForm({
   ...props
 }: React.ComponentProps<typeof Card>) {
   const t = useTranslations('Auth');
   const tErrors = useTranslations('Errors');
   const router = useRouter();
-
-  // Extend the shared registration schema with a form-only field
-  // https://zod.dev/api#extend
-  const signUpFormSchema = signUpSchema
-    .extend({
-      confirmPassword: signUpSchema.shape.password,
-    })
-    // Ensure both passwords match
-    // https://zod.dev/api#refine
-    .refine(({ password, confirmPassword }) => password === confirmPassword, {
-      path: ['confirmPassword'],
-      message: 'passwordMismatch',
-    });
 
   const form = useForm({
     resolver: standardSchemaResolver(signUpFormSchema),
