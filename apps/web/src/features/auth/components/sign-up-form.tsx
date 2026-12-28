@@ -1,7 +1,7 @@
 'use client';
 
 import { standardSchemaResolver } from '@hookform/resolvers/standard-schema';
-import { MIN_PASSWORD_LENGTH, registerSchema } from '@zapas/shared';
+import { MIN_PASSWORD_LENGTH, signUpSchema } from '@zapas/shared';
 import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
@@ -32,9 +32,9 @@ export default function SignupForm({
 
   // Extend the shared registration schema with a form-only field
   // https://zod.dev/api#extend
-  const signUpFormSchema = registerSchema
+  const signUpFormSchema = signUpSchema
     .extend({
-      confirmPassword: registerSchema.shape.password,
+      confirmPassword: signUpSchema.shape.password,
     })
     // Ensure both passwords match
     // https://zod.dev/api#refine
